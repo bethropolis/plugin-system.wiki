@@ -1,5 +1,14 @@
-Based on the search results, it seems that you have created a plugin system using PHP that allows you to easily integrate plugins into your PHP applications. You have also created a social network website using PHP, HTML, JS, and CSS. You keep a repository for all the plugins that you make. You have provided an example of a plugin that you made, which is the suplike-adventurer-avatars-plugin. 
 
+# Making a plugin
+
+The plugins created for the plugin system are hook and event based.
+
+
+> you can make a single-file plugin or a multi-file plugin.
+
+## Multi-file plugin
+
+A multi-file plugin is a plugin that contains multiple files and meant for complex apps and functionalities.
 To create a plugin using your plugin system, you can follow these steps:
 
 1. Install the plugin system by running the following command in your project directory: `composer require bethropolis/plugin-system` .
@@ -18,7 +27,7 @@ Here is an example of a plugin class that links to a hook:
 
 use Bethropolis\PluginSystem\Plugin;
 
-class MyPlugin extends Plugin
+class Load extends Plugin
 {
     public function initialize()
     {
@@ -37,10 +46,57 @@ In this example, the `MyPlugin` class extends the `Plugin` class provided by the
 
 To trigger the hook and execute your plugin, you can use the `executeHook` method provided by the plugin system. Here is an example:
 
+
+
+## Single file plugin
+
+
+In a single file plugin is basically the same above but in a single file and  the format is simpler.
+
+##### rules:
+- a plugin must have a class name that is equal to the file name eg `ExamplePlugin.php`
+- the class must extend `\Bethropolis\PluginSystem\Plugin`
+- the class must have a public function `initialize()`
+
+<br/>
+
+```php
+<?php
+# /plugins/ExamplePlugin.php
+
+class ExamplePlugin extends \Bethropolis\PluginSystem\Plugin
+{
+
+    public function initialize()
+    {
+        $this->linkHook('my_hook', array($this, 'myCallback'));
+    }
+
+    public function myCallback($name = [])
+    {
+        $name = array_shift($name);
+        return "hello, {$name}!";
+    }
+}
+```
+<br/>
+
+
+In the above example the class `ExamplePlugin` extends the `\Bethropolis\PluginSystem\Plugin` class.The class has a function `initialize()` which will be called when plugins are loaded.The `linkHook('my_hook', array($this, 'myCallback'))` function is used to link a plugin function to a hook.
+<br/>
+
+
+
+
+## running above plugins dynamically
+
 ```php
 <?php
 
 use Bethropolis\PluginSystem\System;
+
+// load plugins from the plugins directory
+System::loadPlugins(__DIR__ . "/examples/");
 
 
 // Trigger the hook
