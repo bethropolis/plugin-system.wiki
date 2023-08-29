@@ -1,4 +1,7 @@
+<img src="https://github.com/bethropolis/plugin-system/assets/66518866/327b074b-0f4c-4053-963f-34bfb9c1bd6c" align="center" width="640px" height="320px"/>
+
 # Welcome to the plugin-system wiki!
+
 
 ### About
 
